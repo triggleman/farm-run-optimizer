@@ -1,5 +1,9 @@
 # Changelog
 
+## 1.22.0 (2026-12-05)
+- **Smaller "Now / next" box.** The step box at the top of the screen is now compact by default: small text, narrower, and three short lines ("2/5  Tree Gnome Village fruit tree", the step, "Next: Catherby fruit tree"). It no longer takes over the screen in the fixed-size game window.
+- **Or put it in the Farm runs box.** New "Now / next style" setting: *Small box* (default), *Inside the Farm runs box* (no separate box; the step shows at the top of the Farm runs box in the corner) or *Large box* (the original).
+
 ## 1.21.2 (2026-11-26)
 - **"Next up" and the patch timers are always at the top.** Runs you've turned off still show there when something you planted is growing in them; only empty, weedy or untracked patches stay hidden. With nothing growing at all, "Next up" says so instead of the top being empty.
 

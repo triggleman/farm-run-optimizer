@@ -1,10 +1,10 @@
 # Farm Run Optimizer - Progress
 
-Made by ToadFx. Last updated: 2026-11-26.
+Made by ToadFx. Last updated: 2026-12-05.
 
 ## Status
 
-Version **1.21.2**. Live on the Plugin Hub.
+Version **1.22.0**. Live on the Plugin Hub.
 
 ## Done
 

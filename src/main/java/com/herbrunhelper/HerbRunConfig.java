@@ -310,6 +310,15 @@ public interface HerbRunConfig extends Config
 		return true;
 	}
 
+	@ConfigItem(keyName = "nowNextStyle", name = "Now / next style",
+		description = "Small box: compact, small text (default). Inside the Farm runs box: no separate box, the step goes "
+			+ "in the top-left Farm runs box. Large box: the original bigger box.",
+		position = 7, section = navSection)
+	default NowNextStyle nowNextStyle()
+	{
+		return NowNextStyle.SMALL;
+	}
+
 	@ConfigItem(keyName = "bankSupplyTab", name = "Supply tab in bank",
 		description = "A Farm run tab on the bank's title bar; click it to show just the run's items (with how many to take, noted or unnoted)",
 		position = 7, section = navSection)

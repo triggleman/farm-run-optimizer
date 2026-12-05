@@ -1401,6 +1401,10 @@ public class HerbRunPlugin extends Plugin
 	private volatile String nowText;
 	private volatile String nextText;
 	private volatile String stopCountText;
+	private volatile String nowShort;
+	private volatile String nowPlace;
+	private volatile String nextPlace;
+	private volatile String stopShort;
 
 	List<SupplyRow> getSupplyRows()
 	{
@@ -1439,6 +1443,41 @@ public class HerbRunPlugin extends Plugin
 		return stopCountText;
 	}
 
+	/** The step on its own, without "at <patch>" (for the small box). */
+	String getNowShort()
+	{
+		return nowShort;
+	}
+
+	/** The patch the step is at (for the small box). */
+	String getNowPlace()
+	{
+		return nowPlace;
+	}
+
+	/** The next stop's name, without its teleport (for the small box). */
+	String getNextPlace()
+	{
+		return nextPlace;
+	}
+
+	/** "2/5" for the small box, or null. */
+	String getStopShort()
+	{
+		return stopShort;
+	}
+
+	NowNextStyle nowNextStyle()
+	{
+		NowNextStyle s = config.nowNextStyle();
+		return s == null ? NowNextStyle.SMALL : s;
+	}
+
+	boolean showNowNext()
+	{
+		return config.showNowNext();
+	}
+
 	/**
 	 * The top-of-screen box: what to do now and the stop after. "Now" is the fairy ring code or
 	 * spirit tree to pick, else the current step at a patch (with what to use), else the teleport
@@ -1452,40 +1491,53 @@ public class HerbRunPlugin extends Plugin
 			nowText = null;
 			nextText = null;
 			stopCountText = null;
+			nowShort = null;
+			nowPlace = null;
+			nextPlace = null;
+			stopShort = null;
 			return;
 		}
 		long now = System.currentTimeMillis();
 		RunPlan.RouteStep at = focus != null ? focus : stepFor(nextPatch);
 		String here = at == null ? "" : at.patch.getDisplayName();
 		String text;
+		String shortText;
 		String lead = navLeadHint;
 		if (lead != null)
 		{
 			text = lead;
+			shortText = lead;
 		}
 		else if (action != null && !travelling)
 		{
 			String what = payLabel != null && action.startsWith("Pay the gardener") ? payLabel
 				: item != null && !action.toLowerCase().contains(item.toLowerCase()) ? action + " (" + item + ")" : action;
 			text = what + " at " + here;
+			shortText = what;
 		}
 		else if (travelling && at != null && at.teleportLabel != null)
 		{
 			text = at.teleportLabel + " to " + here;
+			shortText = at.teleportLabel;
 		}
 		else if (at != null && timers.needsVisit(at.patch, now))
 		{
 			text = "Go to " + here + " (harvest / check it)";
+			shortText = "Go there (harvest / check it)";
 		}
 		else
 		{
 			text = here.isEmpty() ? null : "Go to " + here;
+			shortText = here.isEmpty() ? null : "Go there";
 		}
 		nowText = text;
+		nowShort = shortText;
+		nowPlace = here.isEmpty() ? null : here;
 
 		// The stop after this one that still needs a visit.
 		int index = at == null ? -1 : plan.route.indexOf(at);
 		String after = null;
+		String afterPlace = null;
 		int left = 0;
 		for (int i = 0; i < plan.route.size(); i++)
 		{
@@ -1498,11 +1550,14 @@ public class HerbRunPlugin extends Plugin
 			if (after == null && i > index && timers.needsVisit(s.patch, now))
 			{
 				after = s.patch.getDisplayName() + (s.teleport != null ? " (" + s.teleport.getLabel() + ")" : "");
+				afterPlace = s.patch.getDisplayName();
 			}
 		}
 		nextText = after != null ? after : index >= 0 ? "Last stop of this run" : null;
 		int total = plan.route.size();
 		stopCountText = total > 0 && index >= 0 ? "stop " + (index + 1) + " of " + total : null;
+		stopShort = total > 0 && index >= 0 ? (index + 1) + "/" + total : null;
+		nextPlace = afterPlace != null ? afterPlace : index >= 0 ? "last stop" : null;
 	}
 
 	private volatile String spellToHighlight;

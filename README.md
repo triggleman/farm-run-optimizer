@@ -15,7 +15,10 @@
 
 ## Patch notes
 
-**Latest: 1.21.2**
+**Latest: 1.22.0**
+- **Smaller "Now / next" box** by default, or put it inside the Farm runs box (setting "Now / next style").
+
+**1.21.2**
 - **Timers always at the top**, including crops growing in runs you've turned off.
 
 **1.21.1**

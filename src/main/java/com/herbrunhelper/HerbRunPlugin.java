@@ -934,7 +934,8 @@ public class HerbRunPlugin extends Plugin
 				}
 				PatchTimers.Planting pl = timers.get(p);
 				PatchTimers.Status st = timers.getStatus(p);
-				if (st == PatchTimers.Status.DISEASED || st == PatchTimers.Status.DEAD)
+				// Only runs you do: a dead patch from a run you've turned off isn't your problem.
+				if (runs.contains(type) && (st == PatchTimers.Status.DISEASED || st == PatchTimers.Status.DEAD))
 				{
 					sick++;
 				}

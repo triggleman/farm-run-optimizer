@@ -1,5 +1,8 @@
 # Changelog
 
+## 1.22.1 (2026-12-24)
+- **No more "Diseased/dead" when you're not farming.** The Farm runs box in the corner only counts diseased or dead patches from runs you have turned on. Before, a dead patch from a run you don't do kept the box on screen all the time, even with every run off.
+
 ## 1.22.0 (2026-12-05)
 - **Smaller "Now / next" box.** The step box at the top of the screen is now compact by default: small text, narrower, and three short lines ("2/5  Tree Gnome Village fruit tree", the step, "Next: Catherby fruit tree"). It no longer takes over the screen in the fixed-size game window.
 - **Or put it in the Farm runs box.** New "Now / next style" setting: *Small box* (default), *Inside the Farm runs box* (no separate box; the step shows at the top of the Farm runs box in the corner) or *Large box* (the original).

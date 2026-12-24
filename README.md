@@ -15,7 +15,10 @@
 
 ## Patch notes
 
-**Latest: 1.22.0**
+**Latest: 1.22.1**
+- **Farm runs box** only counts diseased/dead patches from runs you have on, so it no longer sticks around when you're not farming.
+
+**1.22.0**
 - **Smaller "Now / next" box** by default, or put it inside the Farm runs box (setting "Now / next style").
 
 **1.21.2**

@@ -74,7 +74,7 @@ public interface HerbRunConfig extends Config
 		return false;
 	}
 
-	@ConfigItem(keyName = "includeCalquat", name = "Calquat run", description = "Include calquat patches: Tai Bwo Wannai, Kastori", position = 4, section = runSection)
+	@ConfigItem(keyName = "includeCalquat", name = "Calquat run", description = "Include calquat patches: Tai Bwo Wannai, Kastori, the Great Conch", position = 4, section = runSection)
 	default boolean includeCalquat()
 	{
 		return false;
@@ -94,6 +94,12 @@ public interface HerbRunConfig extends Config
 
 	@ConfigItem(keyName = "includeRedwood", name = "Redwood run", description = "Include the Farming Guild redwood patch", position = 4, section = runSection)
 	default boolean includeRedwood()
+	{
+		return false;
+	}
+
+	@ConfigItem(keyName = "includeCrystalTree", name = "Crystal tree run", description = "Include the Prifddinas crystal tree patch", position = 4, section = runSection)
+	default boolean includeCrystalTree()
 	{
 		return false;
 	}

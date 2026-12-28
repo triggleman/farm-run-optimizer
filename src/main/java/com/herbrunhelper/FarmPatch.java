@@ -116,6 +116,9 @@ public enum FarmPatch
 		via(Teleport.CIVITAS_SPELL, "quetzal to the Hunter Guild, run north")),
 	LOCUS_OASIS_HARDWOOD("Locus Oasis hardwood", PatchType.HARDWOOD, Requirement.CHILDREN_OF_THE_SUN, 1687, 2972, r(6702, 6446), 4771, "AJP", null,
 		via(Teleport.FAIRY_AJP, "Avium Savannah, patch at the oasis")),
+	// No teleport goes here: you sail, or use the rowboat once you've built it on the island.
+	ANGLERS_RETREAT_HARDWOOD("Anglers' Retreat hardwood", PatchType.HARDWOOD, Requirement.SAILING_51, 2472, 2705, r(9770), 4771, null, null,
+		walk("Rowboat south-west of Corsair Cove (if you've built it), or sail to Anglers' Retreat", null)),
 	KASTORI_FRUIT("Kastori fruit tree", PatchType.FRUIT_TREE, Requirement.CHILDREN_OF_THE_SUN, 1350, 3057, r(5423, 5167, 5424), 4772, null, null,
 		via(Teleport.PENDANT_OF_ATES, "Kastori"),
 		via(Teleport.QUETZAL_WHISTLE, "Kastori"),
@@ -209,6 +212,10 @@ public enum FarmPatch
 		via(Teleport.PENDANT_OF_ATES, "Kastori"),
 		via(Teleport.QUETZAL_WHISTLE, "Kastori")),
 
+	GREAT_CONCH_CALQUAT("Great Conch calquat", PatchType.CALQUAT, Requirement.TROUBLED_TORTUGANS, 3125, 2403,
+		r(12581, 12325, 12326, 12327, 12580, 12582, 12583, 12836, 12837, 12838, 12839, 13092, 13093, 13194), 4773, "CJQ", null,
+		via(Teleport.FAIRY_CJQ, "run south-west to the calquat patch")),
+
 	// ---- Spirit trees (sapling; check health, dig up to replant). Tiles: Shortest Path's patch boxes.
 	PORT_SARIM_SPIRIT("Port Sarim spirit tree", PatchType.SPIRIT_TREE, Requirement.NONE, 3060, 3258, r(12082, 12083), 4771, null, "Draynor Village bank",
 		via(Teleport.EXPLORERS_RING, "cabbage patch teleport, run south"),
@@ -247,6 +254,13 @@ public enum FarmPatch
 		beatsFairy(Teleport.FARMING_CAPE, "top tier, west side"),
 		via(Teleport.SKILLS_NECKLACE, "Farming Guild, top tier, west side"),
 		via(Teleport.FAIRY_CIR, "run south-west, then the guild's top tier")),
+
+	// ---- Crystal tree (sapling; check health, chop it down for shards, no stump)
+	PRIFDDINAS_CRYSTAL_TREE("Prifddinas crystal tree", PatchType.CRYSTAL_TREE, Requirement.SONG_OF_THE_ELVES, 3292, 6120,
+		r(13151, 12895, 12894, 13150, 12994, 12993, 12737, 12738, 12126, 12127, 13250), 4775, null, "Prifddinas bank",
+		via(Teleport.TELEPORT_CRYSTAL, "Prifddinas, head to the north-east of the city"),
+		house(HouseLocation.PRIFDDINAS, "head to the north-east of the city", false),
+		via(Teleport.SPIRIT_TREE, "Varrock Teleport, spirit tree at the Grand Exchange to Prifddinas, run south-east")),
 
 	// ---- Allotments (3 seeds each; the gardener can protect them)
 	FALADOR_ALLOTMENT_A("Falador allotment (north-west)", PatchType.ALLOTMENT, Requirement.NONE, 3049, 3312,
@@ -524,6 +538,9 @@ public enum FarmPatch
 		BONE_VOYAGE("Bone Voyage"),
 		FREMENNIK_TRIALS("The Fremennik Trials"),
 		MOURNINGS_END("Mourning's End Part I"),
+		SONG_OF_THE_ELVES("Song of the Elves"),
+		TROUBLED_TORTUGANS("Troubled Tortugans"),
+		SAILING_51("51 Sailing"),
 		FARMING_45("45 Farming"),
 		FARMING_65("65 Farming"),
 		FARMING_85("85 Farming"),
@@ -553,6 +570,8 @@ public enum FarmPatch
 				case BONE_VOYAGE:
 				case FREMENNIK_TRIALS:
 				case MOURNINGS_END:
+				case SONG_OF_THE_ELVES:
+				case TROUBLED_TORTUGANS:
 					return description;
 				default:
 					return null;

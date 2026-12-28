@@ -13,7 +13,7 @@ import sys
 from pathlib import Path
 
 TYPES = ["HERB", "ALLOTMENT", "FLOWER", "TREE", "FRUIT_TREE", "HARDWOOD_TREE", "BUSH", "HOPS", "CACTUS", "CALQUAT",
-         "SPIRIT_TREE", "CELASTRUS", "REDWOOD"]
+         "SPIRIT_TREE", "CELASTRUS", "REDWOOD", "CRYSTAL_TREE"]
 
 
 def produce_stages(text):

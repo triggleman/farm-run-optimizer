@@ -141,6 +141,11 @@ public final class StepItems
 					return new Next(null, pick);
 				}
 			}
+			// A crystal tree is always chopped (that's the harvest), sapling to replant or not.
+			if (type.getClear() == PatchType.Clear.CHOP)
+			{
+				return new Next(null, "Chop it down");
+			}
 			// Nothing to replant: just check health, don't clear it.
 			if (step.crop == null)
 			{

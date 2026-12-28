@@ -31,6 +31,7 @@ final class Gardeners
 		put(FarmPatch.FOSSIL_HARDWOOD_MIDDLE, 7755);
 		put(FarmPatch.FOSSIL_HARDWOOD_WEST, 7756);
 		put(FarmPatch.LOCUS_OASIS_HARDWOOD, 13401);
+		put(FarmPatch.ANGLERS_RETREAT_HARDWOOD, 15065);
 		put(FarmPatch.FALADOR_ALLOTMENT_A, 2663);
 		put(FarmPatch.FALADOR_ALLOTMENT_B, 2663);
 		put(FarmPatch.CATHERBY_ALLOTMENT_A, 2664);
@@ -59,6 +60,7 @@ final class Gardeners
 		put(FarmPatch.GUILD_CACTUS, 8535);
 		put(FarmPatch.TAI_BWO_WANNAI_CALQUAT, 2688);
 		put(FarmPatch.KASTORI_CALQUAT, 14515);
+		put(FarmPatch.GREAT_CONCH_CALQUAT, 15064);
 		put(FarmPatch.PORT_SARIM_SPIRIT, 2684);
 		put(FarmPatch.ETCETERIA_SPIRIT, 2685);
 		put(FarmPatch.BRIMHAVEN_SPIRIT, 2686);

@@ -95,7 +95,9 @@ public enum Crop
 	CALQUAT(PatchType.CALQUAT, "Calquat", 72, "Calquat sapling", 9, "Poison ivy berries", 8, 5980),
 	SPIRIT_TREE(PatchType.SPIRIT_TREE, "Spirit tree", 83, "Spirit sapling", 13, "Monkey nuts", 5, 6063),
 	CELASTRUS(PatchType.CELASTRUS, "Celastrus", 85, "Celastrus sapling", 6, "Potato cactus", 8, 22935),
-	REDWOOD(PatchType.REDWOOD, "Redwood", 90, "Redwood sapling", 11, "Dragonfruit", 6, 19669);
+	REDWOOD(PatchType.REDWOOD, "Redwood", 90, "Redwood sapling", 11, "Dragonfruit", 6, 19669),
+	// Can't get diseased, so there is nothing to pay. Compost still matters: it raises the shard yield.
+	CRYSTAL_TREE(PatchType.CRYSTAL_TREE, "Crystal", 74, "Crystal sapling", 7, null, 0, 23962);
 
 	private final PatchType type;
 	private final String displayName;
@@ -235,6 +237,8 @@ public enum Crop
 				return "Celastrus seed";
 			case REDWOOD:
 				return "Redwood tree seed";
+			case CRYSTAL_TREE:
+				return "Crystal acorn";
 			default:
 				return null;
 		}

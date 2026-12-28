@@ -26,6 +26,11 @@ final class RunBankTag implements BankTag
 		return true;
 	}
 
+	int size()
+	{
+		return ids.size();
+	}
+
 	@Override
 	public boolean contains(int itemId)
 	{

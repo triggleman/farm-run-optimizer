@@ -1183,6 +1183,8 @@ public class HerbRunPlugin extends Plugin
 					return StepItems.Grown.PRODUCE;
 				}
 				return value == 17 ? StepItems.Grown.CHOP : null;
+			case CRYSTAL_TREE:
+				return StepItems.Grown.CHOP; // chopping is the harvest
 			default:
 				return null;
 		}
@@ -1679,6 +1681,8 @@ public class HerbRunPlugin extends Plugin
 				return config.includeSpiritTrees();
 			case CELASTRUS:
 				return config.includeCelastrus();
+			case CRYSTAL_TREE:
+				return config.includeCrystalTree();
 			default:
 				return config.includeRedwood();
 		}
@@ -1770,6 +1774,9 @@ public class HerbRunPlugin extends Plugin
 					break;
 				case FARMING_85:
 					ok = level >= 85;
+					break;
+				case SAILING_51:
+					ok = client.getRealSkillLevel(Skill.SAILING) >= 51;
 					break;
 				case MORYTANIA_ELITE:
 					ok = config.harmonyUnlocked();
@@ -1939,6 +1946,11 @@ public class HerbRunPlugin extends Plugin
 			if (id == null)
 			{
 				id = equipmentNameToId.get(w.itemName);
+			}
+			if (id != null)
+			{
+				// Carried stacks can be noted; the bank only ever shows the real item.
+				id = itemManager.canonicalize(id);
 			}
 			rows.add(new SupplyRow(w.itemName, w.quantity, carriedQty, bankItems.getOrDefault(w.itemName, 0), id == null ? -1 : id));
 		}
@@ -2856,7 +2868,50 @@ public class HerbRunPlugin extends Plugin
 	{
 		if (event.getGroupId() == net.runelite.api.gameval.InterfaceID.BANKMAIN)
 		{
+			// Again, in case a second copy of this plugin was turned off and took the tag with it.
+			tagManager.registerTag(RunBankTag.NAME, runBankTag);
 			farmBankButton.init(); // Romte1's Farm run button in the bank title bar
+		}
+	}
+
+	/**
+	 * While the Farm run tag is open, build the bank as one plain tab. That view always runs the
+	 * tag's filter (a numbered bank tab otherwise shows everything in it) and has no "Tab 1"
+	 * headings. RuneLite's Bank Tags does the same for its own tabs.
+	 */
+	@Subscribe
+	public void onScriptCallbackEvent(net.runelite.api.events.ScriptCallbackEvent event)
+	{
+		if ("bankBuildTab".equals(event.getEventName()) && config.bankSupplyTab() && isRunTagOpen())
+		{
+			client.getIntStack()[client.getIntStackSize() - 1] = 1;
+		}
+	}
+
+	private String lastBankLog;
+
+	/** Notes what the Farm run bank view did, once per change, to help track down filter problems. */
+	private void logBankView(String when)
+	{
+		String line = "active tag '" + bankTagsService.getActiveTag() + "', bank tab "
+			+ client.getVarbitValue(net.runelite.api.gameval.VarbitID.BANK_CURRENTTAB) + ", run items " + runBankTag.size()
+			+ ", showing " + RunBankLayout.lastShown + ", hid " + RunBankLayout.lastHidden + " that Bank Tags left";
+		if (!line.equals(lastBankLog))
+		{
+			lastBankLog = line;
+			log.info("Farm run bank view ({}): {}", when, line);
+		}
+	}
+
+	/** Space the items out before the bank is drawn, so they never flash in their old places. */
+	@Subscribe
+	public void onScriptPreFired(net.runelite.api.events.ScriptPreFired event)
+	{
+		if (event.getScriptId() == net.runelite.api.ScriptID.BANKMAIN_FINISHBUILDING
+			&& config.bankSupplyTab() && isRunTagOpen())
+		{
+			RunBankLayout.position(client, runBankTag);
+			logBankView("build");
 		}
 	}
 
@@ -2868,7 +2923,11 @@ public class HerbRunPlugin extends Plugin
 			&& config.bankSupplyTab() && isRunTagOpen())
 		{
 			// After Bank Tags has laid out its own view.
-			clientThread.invokeAtTickEnd(() -> RunBankLayout.apply(client));
+			clientThread.invokeAtTickEnd(() ->
+			{
+				RunBankLayout.apply(client, runBankTag);
+				logBankView("tick end");
+			});
 		}
 	}
 

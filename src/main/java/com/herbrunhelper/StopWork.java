@@ -53,7 +53,7 @@ public final class StopWork
 				{
 					out.add(pick);
 				}
-				if (seed != null)
+				if (seed != null || type.getClear() == PatchType.Clear.CHOP)
 				{
 					out.add(clearLine(type));
 				}
@@ -167,6 +167,8 @@ public final class StopWork
 				return "Dig up the cactus with your spade";
 			case SPIRIT_TREE:
 				return "Dig it up with your spade (it can't be cut down)";
+			case CRYSTAL_TREE:
+				return "Chop it down for the crystal shards (no stump to dig up)";
 			case CELASTRUS:
 			case REDWOOD:
 				return "Chop it down, then dig up the stump with your spade";

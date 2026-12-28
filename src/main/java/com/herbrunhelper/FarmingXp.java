@@ -89,6 +89,7 @@ public final class FarmingXp
 		put(Crop.SPIRIT_TREE, 199.5, 0, 19301);
 		put(Crop.CELASTRUS, 204, 23.5, 14130);
 		put(Crop.REDWOOD, 230, 0, 22450);
+		put(Crop.CRYSTAL_TREE, 126, 0, 13240);
 	}
 
 	private FarmingXp()

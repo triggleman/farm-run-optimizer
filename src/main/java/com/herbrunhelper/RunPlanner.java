@@ -702,9 +702,10 @@ public final class RunPlanner
 			String what = type.seedWord();
 			String patchName = type.patchName();
 			String rest = !type.isTreeLike() ? "the others are only harvested"
+				: type.getClear() == PatchType.Clear.CHOP ? "the others are just harvested if grown"
 				: "the others are just checked for health if grown (and left standing), or left off";
 			plan.warnings.add((order.size() == unplanted ? "No " + what + " for your " + patchName + " patches: "
-				+ (!type.isTreeLike() ? "patches are only harvested" : "grown ones are just checked for health and left standing")
+				+ (!type.isTreeLike() || type.getClear() == PatchType.Clear.CHOP ? "patches are only harvested" : "grown ones are just checked for health and left standing")
 				: "Only enough " + what + " for " + (order.size() - unplanted) + " of " + order.size()
 				+ " " + patchName + " patches: " + rest) + ". Best you can plant: " + best.getSeedName() + ".");
 		}
@@ -960,6 +961,16 @@ public final class RunPlanner
 		{
 			requireTool(plan, out, owned, "Rake");
 		}
+		for (RunPlan.RouteStep step : plan.route)
+		{
+			// Only a tree that's already growing needs chopping; an empty patch just gets planted.
+			if (step.patch.getType().getClear() == PatchType.Clear.CHOP && !step.done
+				&& options.growingCrops.containsKey(step.patch))
+			{
+				requireTool(plan, out, owned, bestAxe(owned));
+				break;
+			}
+		}
 		if (bottomless != null)
 		{
 			out.add(new RunPlan.Withdrawal(bottomless, 1, "make sure it's filled"));
@@ -1082,6 +1093,20 @@ public final class RunPlanner
 			}
 		}
 		return false;
+	}
+
+	/** The best axe you own (charged ones only count while charged), or "Rune axe" if none is known. */
+	private static String bestAxe(Map<String, Integer> owned)
+	{
+		for (String axe : new String[]{"Crystal axe", "Infernal axe", "3rd age axe", "Dragon axe", "Crystal felling axe",
+			"Dragon felling axe", "Rune axe", "Adamant axe", "Mithril axe", "Steel axe", "Iron axe", "Bronze axe"})
+		{
+			if (owned.getOrDefault(axe, 0) > 0)
+			{
+				return axe;
+			}
+		}
+		return "Rune axe";
 	}
 
 	private static void requireTool(RunPlan plan, List<RunPlan.Withdrawal> out, Map<String, Integer> owned, String tool)

@@ -18,7 +18,8 @@ public enum PatchType
 	CALQUAT("Calquat", "CALQUAT", 160, "includeCalquat", Clear.GARDENER),
 	SPIRIT_TREE("Spirit trees", "SPIRIT_TREE", 320, "includeSpiritTrees", Clear.SPADE),
 	CELASTRUS("Celastrus", "CELASTRUS", 160, "includeCelastrus", Clear.SPADE),
-	REDWOOD("Redwood", "REDWOOD", 640, "includeRedwood", Clear.SPADE);
+	REDWOOD("Redwood", "REDWOOD", 640, "includeRedwood", Clear.SPADE),
+	CRYSTAL_TREE("Crystal tree", "CRYSTAL_TREE", 80, "includeCrystalTree", Clear.CHOP);
 
 	/** How a grown crop is got rid of before replanting. */
 	public enum Clear
@@ -27,6 +28,8 @@ public enum PatchType
 		HARVEST,
 		/** Pay the gardener coins to chop it down. */
 		GARDENER,
+		/** Chop it down yourself: that is the harvest, and it leaves the patch empty with no stump. */
+		CHOP,
 		/** Dig it up with a spade (after harvesting or chopping, where there's anything to take). */
 		SPADE
 	}
@@ -87,13 +90,13 @@ public enum PatchType
 	public boolean usesSaplings()
 	{
 		return this == TREE || this == FRUIT_TREE || this == HARDWOOD || this == CALQUAT
-			|| this == SPIRIT_TREE || this == CELASTRUS || this == REDWOOD;
+			|| this == SPIRIT_TREE || this == CELASTRUS || this == REDWOOD || this == CRYSTAL_TREE;
 	}
 
-	/** Gardeners can be paid to protect these crops (not herbs or flowers). */
+	/** Gardeners can be paid to protect these crops (not herbs, flowers or the crystal tree). */
 	public boolean hasGardenerPayment()
 	{
-		return this != HERB && this != FLOWER;
+		return this != HERB && this != FLOWER && this != CRYSTAL_TREE;
 	}
 
 	/** Seeds that stack in one inventory slot (not saplings). */
@@ -143,6 +146,8 @@ public enum PatchType
 				return "spirit tree";
 			case CELASTRUS:
 				return "celastrus";
+			case CRYSTAL_TREE:
+				return "crystal tree";
 			default:
 				return "redwood";
 		}

@@ -4,9 +4,11 @@ import java.awt.Rectangle;
 import javax.inject.Inject;
 import javax.inject.Singleton;
 import net.runelite.api.Client;
+import net.runelite.api.MenuAction;
 import net.runelite.api.ScriptEvent;
 import net.runelite.api.gameval.InterfaceID;
 import net.runelite.api.gameval.SpriteID;
+import net.runelite.api.gameval.VarbitID;
 import net.runelite.api.widgets.JavaScriptCallback;
 import net.runelite.api.widgets.Widget;
 import net.runelite.api.widgets.WidgetType;
@@ -24,6 +26,8 @@ import net.runelite.client.plugins.banktags.BankTagsService;
 class FarmBankButton
 {
 	static final String TAG = RunBankTag.NAME;
+	/** Value of BANK_CURRENTTAB while the potion store is open (RuneLite's PotionStorage). */
+	private static final int POTION_STORE_TAB = 15;
 	private static final int BUTTON_SIZE = 25;
 	/** Left of Quest Helper's button (x 408), so the two sit in a row without overlapping. */
 	private static final int BUTTON_X = 380;
@@ -139,9 +143,23 @@ class FarmBankButton
 		}
 		else
 		{
+			showAllItemsTab();
 			bankTagsService.openBankTag(TAG, BankTagsService.OPTION_NO_LAYOUT);
 		}
 		updateSprite();
+	}
+
+	/**
+	 * The bank only filters its "all items" view: on a numbered tab it draws everything in that tab.
+	 * So switch to it first, and close the potion store, as RuneLite's own tag tabs do.
+	 */
+	private void showAllItemsTab()
+	{
+		if (client.getVarbitValue(VarbitID.BANK_CURRENTTAB) == POTION_STORE_TAB)
+		{
+			client.menuAction(-1, InterfaceID.Bankmain.POTIONSTORE_BUTTON, MenuAction.CC_OP, 1, -1, "Potion store", "");
+		}
+		client.setVarbit(VarbitID.BANK_CURRENTTAB, 0);
 	}
 
 	private void updateSprite()
